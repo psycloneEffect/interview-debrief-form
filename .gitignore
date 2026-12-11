@@ -155,3 +155,26 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# For Google App Script (GAS) parameters
+# clasp credentials (never commit)
+.clasprc.json
+creds.json
+client_secret*.json
+
+# clasp project binding (optional: commit .clasp.json.example instead)
+.clasp.json
+
+# build output
+dist/
+build/
+
+# local env
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
