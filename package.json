@@ -1,0 +1,14 @@
+{
+  "name": "interview-debrief-form",
+  "private": true,
+  "description": "Gmailの面接案内メールから面接感想フィードバック用Googleフォームを生成するGAS",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "push": "clasp push",
+    "pull": "clasp pull"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
