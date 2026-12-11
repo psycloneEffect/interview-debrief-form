@@ -1,0 +1,4 @@
+# rootDir (src/) 配下のうち、GAS に push するのは .gs と appsscript.json のみ
+**/**
+!*.gs
+!appsscript.json
