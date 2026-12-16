@@ -29,9 +29,8 @@ assignees: []
 - [ ] テストコードの更新
 
 ### 完了処理
-- [ ] 全テストの実行と成功確認
-- [ ] Lintエラーの解消
-- [ ] ビルド成功確認
+- [ ] `npm run lint` が成功（GAS 構文チェック）
+- [ ] `npm test` が成功
 - [ ] コミット作成
 
 ## 📑 出力契約(Claude必読)
@@ -49,6 +48,8 @@ assignees: []
 - `.git/`
 - `.github/workflows/`
 - `node_modules/`
+- `.clasp.json`（スクリプトIDを含むローカル設定）
+- `src/appsscript.json` の `oauthScopes`（権限追加は要承認）
 
 ## 🧾 コミット規約
 ```
@@ -65,7 +66,10 @@ feat(migration): [対象]を[変更内容]に移行
 - 10ファイル以上変更する場合は途中経過を報告
 
 ## ⚠️ 制約・注意事項
-<!-- プロジェクト固有の制約や注意事項 -->
+- [ ] `ai_docs/coding_standards.md` のルールに従う（GAS / JavaScript）
+- [ ] GAS のサービス（GmailApp など）に依存しないロジックは `parser.gs` 側に置き、Node.js でテストする
+- [ ] 実メールの本文・個人情報をテストやログにコミットしない（`test/fixtures/` は架空データのみ）
+<!-- プロジェクト固有の制約や注意事項を追記 -->
 
 ## ✅ 完了条件
 - [ ] **CI/CDが全てパス** ← 最優先

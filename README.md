@@ -72,7 +72,7 @@ Gmailに届いた面接案内メールを解析し、面接ごとに感想フィ
 
 ### テスト
 
-`parser.gs` は GAS のサービスを使わないため、Node.js（18以上）で単体テストできる。
+`parser.gs` は GAS のサービスを使わないため、Node.js（22以上。`node --test` のglob指定に必要）で単体テストできる。
 
 ```bash
 npm test

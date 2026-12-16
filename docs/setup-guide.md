@@ -52,8 +52,8 @@ gh auth login
 4. ローカルにクローン:
 
 ```bash
-gh repo clone YOUR_USERNAME/YOUR_REPO
-cd YOUR_REPO
+gh repo clone psycloneEffect/interview-debrief-form
+cd interview-debrief-form
 ```
 
 ### 方法B: フォーク
@@ -339,4 +339,4 @@ Issue Templateの「制約・注意事項」に以下を追加:
 
 ---
 
-セットアップに問題がある場合は、[GitHub Issues](https://github.com/YOUR_USERNAME/YOUR_REPO/issues)で報告してください。
+セットアップに問題がある場合は、[GitHub Issues](https://github.com/psycloneEffect/interview-debrief-form/issues)で報告してください。

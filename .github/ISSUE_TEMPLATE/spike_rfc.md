@@ -54,6 +54,8 @@ assignees: []
 - `.git/`
 - `.github/workflows/`
 - `node_modules/`
+- `.clasp.json`（スクリプトIDを含むローカル設定）
+- `src/appsscript.json` の `oauthScopes`（権限追加は要承認）
 - 本番環境に影響するパス
 
 ※ 上記以外に変更が必要な場合はこのIssueで要承認
