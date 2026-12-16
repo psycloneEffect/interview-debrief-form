@@ -10,7 +10,7 @@ Gmail に届いた面接案内メールを解析し、面接ごとに感想フ�
 | 実行環境 | Google Apps Script（タイムゾーン `Asia/Tokyo`） |
 | 利用サービス | GmailApp、FormApp、DriveApp、PropertiesService、ScriptApp、Session |
 | デプロイ | clasp（`clasp push`）または GAS エディタへの手動貼り付け |
-| テスト | Node.js 18 以上の組み込みテストランナー（`node --test`）。依存パッケージなし |
+| テスト | Node.js 22 以上の組み込みテストランナー（`node --test`）。依存パッケージなし |
 | Lint | `scripts/check-syntax.js`（構文エラーと、ファイル間のグローバル宣言の衝突を検出） |
 | CI | GitHub Actions（`.github/workflows/ci.yml`） |
 

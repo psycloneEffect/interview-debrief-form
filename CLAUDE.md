@@ -12,7 +12,7 @@ Gmail の面接案内メールから面接感想フィードバック用の Goog
 
 ```bash
 npm run lint   # src/*.gs の構文チェックとグローバル宣言の衝突検出
-npm test       # parser.gs の単体テスト（Node.js 18 以上、依存パッケージなし）
+npm test       # parser.gs の単体テスト（Node.js 22 以上、依存パッケージなし）
 ```
 
 ## 必ず守ること
