@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 ディスカッション
+    url: https://github.com/YOUR_USERNAME/YOUR_REPO/discussions
+    about: 質問や提案はディスカッションで
