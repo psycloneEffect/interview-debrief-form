@@ -145,7 +145,7 @@ Claude Codeが以下を自動で実行します:
 📝 作業ログを記録中...
 
 🚀 Draft PRを作成中...
-✅ PR作成完了: https://github.com/YOUR_USERNAME/YOUR_REPO/pull/2
+✅ PR作成完了: https://github.com/psycloneEffect/interview-debrief-form/pull/2
 
 🎉 タスク完了!
 ```
@@ -275,4 +275,4 @@ git push
 
 ---
 
-質問や問題がある場合は、[GitHub Discussions](https://github.com/YOUR_USERNAME/YOUR_REPO/discussions)で質問してください!
+質問や問題がある場合は、[GitHub Issues](https://github.com/psycloneEffect/interview-debrief-form/issues)で質問してください!

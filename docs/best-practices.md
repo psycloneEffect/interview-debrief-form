@@ -495,4 +495,4 @@ jobs:
 
 ---
 
-質問や改善案は[GitHub Discussions](https://github.com/YOUR_USERNAME/YOUR_REPO/discussions)でシェアしてください!
+質問や改善案は[GitHub Issues](https://github.com/psycloneEffect/interview-debrief-form/issues)でシェアしてください!

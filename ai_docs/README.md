@@ -15,7 +15,7 @@ Claude Codeに**プロジェクト固有の文脈**を理解させるための�
 | `architecture.md` | システムアーキテクチャの概要 | 🔴 必須 |
 | `coding_standards.md` | プロジェクトのコーディング規約 | 🔴 必須 |
 | `glossary.md` | 用語集・略語集 | 🔴 必須 |
-| `migration_guide.md` | バージョン移行時のガイドライン | 🟡 推奨 |
+| `migration_guide.md` | バージョン移行時のガイドライン（必要時に `.template` から作成） | 🟡 任意 |
 
 ### 📁 作業成果物
 
@@ -29,13 +29,11 @@ Claude Codeに**プロジェクト固有の文脈**を理解させるための�
 
 ### 1. テンプレートのカスタマイズ
 
-初回セットアップ時に、`.template`ファイルをコピーして実際のプロジェクト内容に書き換えてください:
+このリポジトリ（GAS / JavaScript）向けに `architecture.md`・`coding_standards.md`・`glossary.md` は書き換え済み。
+`migration_guide.md` は移行作業が発生したときに、テンプレートをコピーして作る:
 
 ```bash
-cp architecture.md.template architecture.md
-cp coding_standards.md.template coding_standards.md
-cp glossary.md.template glossary.md
-cp migration_guide.md.template migration_guide.md
+cp ai_docs/migration_guide.md.template ai_docs/migration_guide.md
 ```
 
 ### 2. 継続的な更新
@@ -64,7 +62,6 @@ Issue Templateの「制約・注意事項」セクションで明示的に指示
 ```markdown
 ## ⚠️ 制約・注意事項
 - [ ] `ai_docs/coding_standards.md`のルールに従う
-- [ ] `ai_docs/migration_guide.md`の手順を参照
 - [ ] `ai_docs/glossary.md`で用語を確認
 ```
 

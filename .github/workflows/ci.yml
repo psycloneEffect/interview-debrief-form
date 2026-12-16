@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # 依存パッケージがないため npm ci / npm audit は不要。
+      # devDependencies を追加したら package-lock.json をコミットし、ここに npm ci を足す。
+      - name: Lint (GAS 構文チェック)
+        run: npm run lint
+
+      - name: Test
+        run: npm test

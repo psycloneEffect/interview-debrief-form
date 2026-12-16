@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 💬 ディスカッション
-    url: https://github.com/YOUR_USERNAME/YOUR_REPO/discussions
-    about: 質問や提案はディスカッションで
+  - name: 📖 README（セットアップと使い方）
+    url: https://github.com/psycloneEffect/interview-debrief-form#readme
+    about: Issue を作る前にセットアップ手順と使い方を確認してください

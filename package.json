@@ -4,6 +4,7 @@
   "description": "Gmailの面接案内メールから面接感想フィードバック用Googleフォームを生成するGAS",
   "license": "MIT",
   "scripts": {
+    "lint": "node scripts/check-syntax.js",
     "test": "node --test \"test/*.test.js\"",
     "push": "clasp push",
     "pull": "clasp pull"
