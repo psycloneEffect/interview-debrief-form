@@ -178,3 +178,10 @@ build/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Claude Code関連
+.claude/
+*.claude-tmp
+
+# AI用のローカルメモ(チームで共有しない場合)
+ai_docs/local/
