@@ -1,0 +1,288 @@
+# 移行ガイド
+
+> **注意**: これはテンプレートファイルです。実際のプロジェクトに合わせて内容を書き換えてください。
+
+## 概要
+
+このドキュメントは、コード移行・バージョンアップグレードを行う際の**プロジェクト固有の注意事項**をまとめたものです。Claude Codeが移行タスクを実行する際に、このガイドを参照して安全に作業を進めます。
+
+## 移行の基本方針
+
+### 優先順位
+
+1. **動作の保証**: 既存機能を壊さない
+2. **後方互換性**: 段階的に移行可能にする
+3. **テストの追加**: 移行後の動作を保証
+4. **ドキュメント更新**: 変更内容を記録
+
+<!-- 📝 カスタマイズポイント: プロジェクトの移行方針を記載 -->
+
+### 必須対応事項
+
+<!-- 例 -->
+- [ ] 移行前に必ずブランチを切る(`migrate/[issue-number]-[name]`)
+- [ ] 移行後は全てのテストを実行(CI/CDでグリーンになることを確認)
+- [ ] 変更は段階的にコミット(10ファイル/500行ごと)
+- [ ] 本番環境への影響を事前評価
+
+<!-- 📝 カスタマイズポイント: 必須対応事項を追加 -->
+
+## 言語・フレームワーク別ガイド
+
+### Node.js バージョンアップ
+
+<!-- 例 -->
+#### 事前確認
+
+- `package.json`の`engines`フィールドを確認
+- 依存パッケージの互換性をチェック(`npm outdated`)
+
+#### 注意事項
+
+```javascript
+// Node.js 14→16移行時の注意
+// ❌ 削除されたAPI
+const { _extend } = require('util')  // 削除済み
+
+// ✅ 代替
+const obj = Object.assign({}, source)  // または spread operator
+```
+
+<!-- 📝 カスタマイズポイント: 実際の移行パターンを記載 -->
+
+### TypeScript バージョンアップ
+
+<!-- 例 -->
+#### 段階的移行
+
+1. `tsconfig.json`の`strict`オプションを段階的に有効化
+2. `any`型を`unknown`に置き換え
+3. 型定義ファイル(`.d.ts`)を更新
+
+#### よくあるエラーと対処
+
+```typescript
+// エラー: Argument of type 'string | undefined' is not assignable
+const value: string = process.env.API_KEY  // NG
+
+// 修正1: Non-null assertion
+const value: string = process.env.API_KEY!
+
+// 修正2: デフォルト値(推奨)
+const value: string = process.env.API_KEY ?? 'default-value'
+```
+
+<!-- 📝 カスタマイズポイント: TypeScript移行パターンを記載 -->
+
+### Python 2→3 移行
+
+<!-- 例 -->
+#### 自動変換ツール
+
+```bash
+# 2to3ツールで自動変換(プレビュー)
+2to3 -n src/
+
+# 実際に変換(バックアップ推奨)
+2to3 -w src/
+```
+
+#### 主な変更点
+
+```python
+# print文 → print関数
+print "Hello"  # Python 2
+print("Hello")  # Python 3
+
+# xrange → range
+for i in xrange(10):  # Python 2
+for i in range(10):   # Python 3
+
+# .iteritems() → .items()
+for k, v in dict.iteritems():  # Python 2
+for k, v in dict.items():      # Python 3
+
+# unicode型の扱い
+u"文字列"  # Python 2
+"文字列"   # Python 3 (デフォルトでunicode)
+```
+
+<!-- 📝 カスタマイズポイント: Python移行パターンを記載(不要なら削除) -->
+
+### React バージョンアップ
+
+<!-- 例 -->
+#### React 16→18移行
+
+```javascript
+// ❌ React 16のレンダリング
+import ReactDOM from 'react-dom'
+ReactDOM.render(<App />, document.getElementById('root'))
+
+// ✅ React 18のレンダリング
+import { createRoot } from 'react-dom/client'
+const root = createRoot(document.getElementById('root'))
+root.render(<App />)
+```
+
+<!-- 📝 カスタマイズポイント: React移行パターンを記載(不要なら削除) -->
+
+## データベース移行
+
+### マイグレーションファイルの作成
+
+<!-- 例 -->
+```bash
+# 新しいマイグレーションファイルを作成
+npm run migration:create -- add_user_roles
+
+# マイグレーション実行(開発環境)
+npm run migration:run
+
+# ロールバック
+npm run migration:revert
+```
+
+<!-- 📝 カスタマイズポイント: マイグレーション手順を記載 -->
+
+### 注意事項
+
+<!-- 例 -->
+- ✅ **マイグレーションは前方・後方の両方向で動作すること**(up/down)
+- ✅ **本番環境では必ずバックアップを取得**
+- ❌ **既存のマイグレーションファイルは編集しない**(新規作成)
+- ❌ **本番環境で`migration:revert`は原則禁止**
+
+<!-- 📝 カスタマイズポイント: DB移行の注意事項を記載 -->
+
+## 特殊なファイル拡張子の扱い
+
+プロジェクト固有の特殊なファイル形式の移行方法を記載します。
+
+<!-- 例 -->
+| 拡張子 | 用途 | 移行方法 |
+|--------|------|---------|
+| `.tmpl` | テンプレートファイル | 文字列リテラルのみ変更、構造は維持 |
+| `.config.js` | 設定ファイル | CommonJS形式を維持(ESMに変換しない) |
+| `.legacy.ts` | レガシーコード | 段階的に移行、一度に全て書き換えない |
+
+<!-- 📝 カスタマイズポイント: 特殊なファイルの扱いを記載 -->
+
+## 依存パッケージの更新
+
+### 段階的更新の推奨
+
+<!-- 例 -->
+```bash
+# メジャーバージョンアップは個別に
+npm install react@18 react-dom@18
+
+# マイナー・パッチは一括更新
+npm update
+
+# 脆弱性修正
+npm audit fix
+```
+
+<!-- 📝 カスタマイズポイント: パッケージ更新手順を記載 -->
+
+### 更新が禁止されているパッケージ
+
+<!-- 例 -->
+| パッケージ | 固定バージョン | 理由 |
+|-----------|---------------|------|
+| `legacy-api-client` | `1.2.3` | 社内システムとの互換性維持のため |
+| `custom-ui-lib` | `2.x` | 3.xは破壊的変更が多いため要検討 |
+
+<!-- 📝 カスタマイズポイント: 更新禁止パッケージを記載 -->
+
+## 環境変数の移行
+
+### 変数名の変更
+
+<!-- 例 -->
+| 旧変数名 | 新変数名 | 移行時期 |
+|---------|---------|---------|
+| `API_URL` | `API_BASE_URL` | 2024-06-30まで両方サポート |
+| `DB_HOST` | `DATABASE_URL` | 即座に移行 |
+
+<!-- 📝 カスタマイズポイント: 環境変数の変更を記載 -->
+
+## 移行チェックリスト
+
+移行タスクを実施する際の確認事項:
+
+### 移行前
+
+- [ ] 対象範囲を明確化(スコープ境界を設定)
+- [ ] バックアップブランチを作成
+- [ ] 依存関係を確認
+- [ ] 既存テストが全てパスすることを確認
+
+### 移行中
+
+- [ ] 段階的にコミット(10ファイルまたは500行ごと)
+- [ ] 各コミット後にテストを実行
+- [ ] 変更内容を作業ログに記録
+- [ ] 不明点は作業を停止して質問
+
+### 移行後
+
+- [ ] 全テストがパス(CI/CDでグリーン)
+- [ ] Lintエラーが0件
+- [ ] ビルドが成功
+- [ ] ドキュメント更新(必要に応じて)
+- [ ] レビュー依頼
+
+<!-- 📝 カスタマイズポイント: チェックリストを調整 -->
+
+## トラブルシューティング
+
+### よくあるエラーと対処法
+
+<!-- 例 -->
+#### エラー: `Module not found`
+
+```bash
+# 原因: node_modulesが古い
+# 対処:
+rm -rf node_modules package-lock.json
+npm install
+```
+
+#### エラー: `Type error: Cannot find name 'XXX'`
+
+```bash
+# 原因: 型定義ファイルが不足
+# 対処:
+npm install --save-dev @types/XXX
+```
+
+<!-- 📝 カスタマイズポイント: よくあるエラーを追加 -->
+
+## 移行の実績
+
+過去の移行実績を記録します。
+
+<!-- 例 -->
+| 移行内容 | 実施日 | 所要時間 | Issue番号 | 備考 |
+|---------|--------|---------|-----------|------|
+| Node.js 14→16 | 2024-03-15 | 3h | #123 | 問題なし |
+| TypeScript 4.9→5.0 | 2024-04-20 | 5h | #456 | strict mode有効化に時間要 |
+
+<!-- 📝 カスタマイズポイント: 移行実績を記録 -->
+
+## 参考リンク
+
+<!-- 例 -->
+- [Node.js リリースノート](https://nodejs.org/en/blog/release/)
+- [TypeScript Breaking Changes](https://github.com/Microsoft/TypeScript/wiki/Breaking-Changes)
+- [React v18 移行ガイド](https://react.dev/blog/2022/03/08/react-18-upgrade-guide)
+
+<!-- 📝 カスタマイズポイント: 参考リンクを追加 -->
+
+---
+
+**最終更新**: YYYY-MM-DD
+**更新者**: [名前]
+**レビュー周期**: 移行作業ごと
