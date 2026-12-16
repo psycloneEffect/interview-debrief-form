@@ -3,6 +3,8 @@ name: Claude Code Support
 # Claude Code が作成した PR（claude/ で始まるブランチ）にラベルを付け、
 # 本文の "Closes #123" などから関連 Issue を見つけて PR 作成を知らせる。
 # 参考記事の GitHub Project への自動追加は PAT が必要なため、この版では省いている。
+# フォークからの PR は GITHUB_TOKEN が読み取り専用になるため対象外にしている
+# （pull_request_target は使わない）。
 
 on:
   pull_request:
@@ -14,7 +16,9 @@ permissions:
 
 jobs:
   label-pr:
-    if: startsWith(github.head_ref, 'claude/')
+    if: >-
+      startsWith(github.head_ref, 'claude/') &&
+      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - name: ラベル付けと関連 Issue への通知
@@ -30,6 +34,12 @@ jobs:
               issue_number: pr.number,
               labels: ['claude-code', 'needs-review'],
             });
+
+            // Draft で作成した PR は Ready になったときだけ通知し、二重投稿を防ぐ
+            const shouldNotify =
+              context.payload.action === 'ready_for_review' ||
+              (context.payload.action === 'opened' && !pr.draft);
+            if (!shouldNotify) return;
 
             const body = pr.body || '';
             const issueNumbers = [
